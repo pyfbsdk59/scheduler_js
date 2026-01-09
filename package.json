@@ -1,0 +1,30 @@
+{
+  "name": "scheduler-js",
+  "version": "1.0.0",
+  "description": "Smart Scheduler",
+  "main": "main.js",
+  "author": "Your Name", 
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.scheduler.js",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "files": [
+      "**/*",
+      "!dist/*",
+      "!src-tauri/*" 
+    ]
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}

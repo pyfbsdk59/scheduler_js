@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>智慧排代調課系統 (Electron JS)</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="toolbar">
+            <button id="btn-guiren">匯入歸仁 Excel</button>
+            <button id="btn-xinhua">匯入新化 Excel</button>
+            <button id="btn-import-json" class="secondary">匯入 JSON</button>
+            <button id="btn-export-json" class="secondary">匯出 JSON</button>
+        </div>
+        <div id="status">請匯入資料...</div>
+
+        <div class="tabs">
+            <div class="tab active" data-target="swap">互調搜尋</div>
+            <div class="tab" data-target="free">空堂查詢</div>
+            <div class="tab" data-target="schedule">老師課表</div>
+            <div class="tab" data-target="class">班級總覽</div>
+            <div class="tab" data-target="rank">節數排名</div>
+        </div>
+
+        <div id="view-swap" class="view active">
+            <div class="controls">
+                <select id="swap-teacher"><option>請選擇老師</option></select>
+                <select id="swap-day"></select>
+                <select id="swap-period"></select>
+                <button id="btn-do-swap">搜尋</button>
+            </div>
+            <div id="res-swap" class="table-container"></div>
+        </div>
+
+        <div id="view-free" class="view">
+            <div class="controls">
+                <select id="free-day"></select>
+                <select id="free-period"></select>
+                <button id="btn-do-free">查詢</button>
+            </div>
+            <div id="res-free" class="table-container"></div>
+        </div>
+
+        <div id="view-schedule" class="view">
+            <div class="controls">
+                <select id="sch-teacher"><option>請選擇老師</option></select>
+                <select id="sch-day"></select>
+                <button id="btn-do-sch">顯示</button>
+            </div>
+            <div id="res-sch" class="table-container"></div>
+        </div>
+
+        <div id="view-class" class="view">
+            <div class="controls">
+                <select id="cls-day"></select>
+                <select id="cls-period"></select>
+                <button id="btn-do-cls">總覽</button>
+            </div>
+            <div id="res-cls" class="table-container"></div>
+        </div>
+
+        <div id="view-rank" class="view">
+            <div class="controls">
+                <select id="rank-day"></select>
+                <button id="btn-do-rank">顯示排名</button>
+            </div>
+            <div id="res-rank" class="table-container"></div>
+        </div>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
